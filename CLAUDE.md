@@ -34,10 +34,12 @@ npx shadcn@latest add [component]  # shadcn/ui 컴포넌트 추가
 ## 아키텍처
 
 ### 페이지 구조 (2페이지 MVP)
+
 - **홈페이지** (`/`): 뉴스레터 카드 그리드, 카테고리 필터, 텍스트 검색, 페이지네이션
 - **상세 페이지** (`/newsletter/[slug]`): Notion 블록 → 마크다운 본문 렌더링, 이전/다음 글 네비게이션
 
 ### 소스 구조
+
 - `src/app/` - App Router 페이지 (page.tsx, layout.tsx, loading.tsx, error.tsx)
 - `src/components/ui/` - shadcn/ui 기본 컴포넌트 (직접 수정 지양)
 - `src/components/layout/` - 헤더, 푸터, 컨테이너 등 레이아웃
@@ -47,14 +49,17 @@ npx shadcn@latest add [component]  # shadcn/ui 컴포넌트 추가
 - `src/lib/` - 유틸리티, 환경변수 검증, API 클라이언트
 
 ### 경로 별칭
+
 `@/*` → `./src/*` (tsconfig.json). 상대 경로 대신 항상 `@/` 사용.
 
 ### Notion CMS 연동
+
 - Notion API Rate Limiting: 3req/s → ISR 캐싱 전략 필수 (홈 1시간, 상세 2시간)
 - 환경변수: `NOTION_API_KEY`, `NOTION_DATABASE_ID`
 - 데이터 흐름: Notion DB → `@notionhq/client` → `notion-to-md` → `react-markdown` 렌더링
 
 ### 스타일링
+
 - TailwindCSS v4: 설정파일 없는 새 엔진, `globals.css`에서 `@import 'tailwindcss'`로 임포트
 - CSS 변수 기반 테마: `globals.css`의 `:root` / `.dark`에 oklch 색상 정의
 - 조건부 클래스: `cn()` 유틸리티 (`clsx` + `tailwind-merge`) 사용
@@ -73,6 +78,7 @@ npx shadcn@latest add [component]  # shadcn/ui 컴포넌트 추가
 ## 개발 문서
 
 - `docs/PRD.md` - 프로젝트 요구사항 (기능 명세 F001~F009)
+- `docs/ROADMAP.md` - 개발 로드맵 (Phase 1~4, Task 001~013)
 - `docs/guides/project-structure.md` - 폴더 구조 및 네이밍
 - `docs/guides/styling-guide.md` - TailwindCSS v4 + shadcn/ui 스타일링
 - `docs/guides/component-patterns.md` - 컴포넌트 작성 패턴
