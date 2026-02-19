@@ -40,6 +40,9 @@ yarn-error.log*
 .claude/
 .mcp.json
 
+# shrimp task manager
+shirmp_data/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
